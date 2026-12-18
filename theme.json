@@ -1,0 +1,14 @@
+{
+  "name": "Sunset Grid",
+  "look": "both",
+  "stylesheet": "theme.css",
+  "sounds": {
+    "move": "sounds/move.wav",
+    "choose": "sounds/choose.wav",
+    "open": "sounds/open.wav",
+    "close": "sounds/close.wav",
+    "on": "sounds/on.wav",
+    "off": "sounds/off.wav",
+    "problem": "sounds/problem.wav"
+  }
+}

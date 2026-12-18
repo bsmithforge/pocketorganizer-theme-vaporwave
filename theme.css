@@ -1,0 +1,504 @@
+/* Sunset Grid, a theme for PocketOrganizer. See README.md.
+ *
+ * In order: fonts, colours, text, the page, windows, the side menu, lists, buttons, focus, fields,
+ * switches, the screens outside, movement.
+ * It only uses the names in the guide to themes of PocketOrganizer, and plain HTML inside them. */
+
+/* ---------- Fonts ---------- */
+
+@font-face {
+  font-family: "Tilt Neon";
+  src: url("fonts/tilt-neon.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tektur";
+  src: url("fonts/tektur.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+/* Its letters are small for their size, so it is scaled up to stand beside the others. */
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/vt323.woff2") format("woff2");
+  size-adjust: 125%;
+  font-display: swap;
+}
+
+/* ---------- Colours ---------- */
+
+/* By day: pastel, like a sunset on an old desktop. */
+:root {
+  color-scheme: light;
+
+  --pink: #ff71ce;
+  --lilac: #b967ff;
+  --cyan: #01cdfe;
+  --sky:
+    linear-gradient(180deg, #fdf7ff 0%, #f7ecff 55%, #ffe8f5 100%);
+  --floor: url("pictures/floor-day.svg");
+  --scene: url("pictures/day.svg");
+  /* The edge of a window: from pink to cyan, through lilac. */
+  --edge: linear-gradient(135deg, #ff9ad8, #c9a2ff 50%, #7fdcff);
+  --glow: 0 10px 28px -14px rgb(120 60 190 / 0.45);
+  --title-bar: linear-gradient(90deg, #ffb3e2, #d6b8ff 55%, #a6e9ff);
+  --title-bar-foreground: #2b1449;
+  --chrome: linear-gradient(180deg, #8f1067 0%, #6a24b8 55%, #00657a 100%);
+  --wash: linear-gradient(90deg, rgb(255 113 206 / 0.14), rgb(1 205 254 / 0.08));
+  /* Strong enough to see on the page: for what is on, and what is chosen. */
+  --neon-a: #c2187f;
+  --neon-b: #0a7fa8;
+  --chosen: var(--button);
+  --chosen-foreground: #ffffff;
+  --raised: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d9c4f2;
+  --sunken: inset 1px 1px 0 #e3d3f5;
+  --well: #fdfaff;
+
+  --background: #fbf4ff;
+  --foreground: #2b1449;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #b5157e;
+  --primary-foreground: #ffffff;
+  --button: linear-gradient(135deg, #c2187f, #7b2cbf);
+  --secondary: #f1e3ff;
+  --secondary-foreground: var(--foreground);
+  --muted: #f6ebff;
+  --muted-foreground: #66508a;
+  --accent: #fbdcf1;
+  --accent-foreground: var(--foreground);
+  --link: #7a1fa0;
+  --destructive: #c0213a;
+  --added: #0b7a4b;
+  --border: #e6d3f6;
+  --input: #8a6dba;
+  --ring: #0a6e94;
+  --radius: 10px;
+  --body-font: "Tilt Neon", ui-sans-serif, system-ui, sans-serif;
+  --heading-font: "Tektur", "Tilt Neon", ui-sans-serif, system-ui, sans-serif;
+  --code-font: "VT323", ui-monospace, monospace;
+  --plain-font: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* By night: neon on deep purple. */
+.dark {
+  color-scheme: dark;
+
+  --sky:
+    radial-gradient(ellipse 80% 45% at 50% 100%, rgb(255 80 180 / 0.16), transparent 70%),
+    linear-gradient(180deg, #0d0622 0%, #150a2e 50%, #1f0b3c 100%);
+  --floor: url("pictures/floor-night.svg");
+  --scene: url("pictures/night.svg");
+  --edge: linear-gradient(135deg, #ff71ce, #9d5cff 50%, #01cdfe);
+  --glow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 12px 32px -12px rgb(255 113 206 / 0.35);
+  --title-bar: linear-gradient(90deg, #ff8ad8, #c9a0ff 55%, #7ee8ff);
+  --title-bar-foreground: #1b0630;
+  --chrome: linear-gradient(180deg, #f2fdff 0%, #8eeaff 48%, #ffffff 50%, #ffb2e6 58%, #ffe08a 100%);
+  --wash: linear-gradient(90deg, rgb(255 113 206 / 0.18), rgb(1 205 254 / 0.08));
+  --neon-a: #ff71ce;
+  --neon-b: #01cdfe;
+  --chosen: var(--title-bar);
+  --chosen-foreground: #1b0630;
+  --raised: inset 1px 1px 0 rgb(255 255 255 / 0.14), inset -1px -1px 0 rgb(0 0 0 / 0.45);
+  --sunken: inset 1px 1px 0 rgb(0 0 0 / 0.55);
+  --well: #120826;
+
+  --background: #150a2e;
+  --foreground: #f7efff;
+  --card: #1e1140;
+  --popover: #231349;
+  --primary: #ff71ce;
+  --primary-foreground: #1b0630;
+  --button: linear-gradient(135deg, #ff71ce, #c38bff);
+  --secondary: #2f1a5c;
+  --muted: #2a1753;
+  --muted-foreground: #c9b8ec;
+  --accent: #3d2075;
+  --accent-foreground: #ffffff;
+  --link: #6fe6ff;
+  --destructive: #ff8a8a;
+  --added: #5effb1;
+  --border: #3e2a70;
+  --input: #9077cf;
+  --ring: #fff27a;
+}
+
+/* ---------- Text ---------- */
+
+body {
+  /* The font for the interface has one weight. Smeared letters are worse than plain ones. */
+  font-synthesis-weight: none;
+}
+
+/* Chrome letters, as on the cover of an old tape. */
+[data-slot="page-title"] {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.dark [data-slot="page-title"] {
+  filter: drop-shadow(0 0 10px rgb(255 113 206 / 0.45));
+}
+/* For people whose computer sets its own colours, plain letters that it can colour. */
+@media (forced-colors: active) {
+  [data-slot="page-title"] {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+/* Long texts stay in an ordinary font, because they are read for a long time. */
+[data-slot="text"],
+[data-slot="textarea"] {
+  --heading-font: var(--plain-font);
+  font-family: var(--plain-font);
+  font-synthesis-weight: auto;
+}
+
+[data-slot="panel"] h2,
+[data-slot="dialog-title"],
+[data-slot="dropdown-menu-label"],
+[data-slot="table"] thead {
+  font-family: var(--heading-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+[data-slot="panel"] h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+[data-slot="table"] thead {
+  font-size: 12px;
+}
+[data-slot="field-label"] {
+  color: var(--foreground);
+}
+
+/* ---------- The page ---------- */
+
+/* A sky that darkens upwards, and the floor of the sunset far away below it. */
+body {
+  background: var(--floor) center bottom / 100% 30vh no-repeat fixed, var(--sky) fixed;
+  background-color: var(--background);
+}
+
+/* ---------- Windows ---------- */
+
+[data-slot="panel"],
+[data-slot="dialog-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="popover"] {
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--surface, var(--card)), var(--surface, var(--card))) padding-box,
+    var(--edge) border-box;
+  box-shadow: var(--glow);
+}
+[data-slot="dialog-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="popover"] {
+  --surface: var(--popover);
+  box-shadow: var(--glow), 0 24px 60px -20px rgb(20 0 40 / 0.6);
+}
+
+/* The quiet kind, for what is inside something else already. */
+[data-slot="panel"]:is([data-kind="row"], [data-kind="empty"]),
+:is([data-slot="panel"], [data-slot="field"], [data-slot="dialog-content"]) [data-slot="panel"] {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--card);
+  box-shadow: none;
+}
+[data-slot="panel"][data-kind="empty"] {
+  border: 1px dashed var(--input);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+[data-slot="panel"][data-invalid] {
+  border-color: var(--destructive);
+  background: linear-gradient(var(--card), var(--card)) padding-box, var(--destructive) border-box;
+}
+
+/* A window with a title bar, as on an old computer. The title is the bar. */
+[data-slot="dialog-title"] {
+  margin: -16px -16px 0;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: var(--title-bar);
+  padding-block: 12px;
+  padding-inline: 16px 52px;
+  color: var(--title-bar-foreground);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+}
+/* The button that closes it lies on the bar. */
+[data-slot="dialog-content"] > [data-slot="dialog-close"] {
+  color: var(--title-bar-foreground);
+}
+[data-slot="dialog-content"] > [data-slot="dialog-close"]:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+[data-slot="dialog-content"] > [data-slot="dialog-close"]:focus-visible {
+  outline-color: var(--title-bar-foreground);
+  outline-offset: 0;
+}
+
+[data-slot="dialog-backdrop"] {
+  background: rgb(120 70 170 / 0.3);
+  backdrop-filter: blur(2px);
+}
+.dark [data-slot="dialog-backdrop"] {
+  background: rgb(20 4 40 / 0.55);
+}
+
+[data-slot="dialog-footer"] {
+  border-top-color: var(--border);
+  background: var(--muted);
+}
+
+/* What is chosen in a menu, or in suggestions while typing. */
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"]):focus,
+[data-slot="option"]:is([data-highlighted], [aria-selected="true"]) {
+  background: var(--chosen);
+  color: var(--chosen-foreground);
+}
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"]):focus *,
+[data-slot="option"]:is([data-highlighted], [aria-selected="true"]) * {
+  color: inherit;
+}
+[data-slot="dropdown-menu-label"] {
+  font-size: 12px;
+  color: var(--primary);
+}
+[data-slot="dropdown-menu-separator"] {
+  background: var(--edge);
+  opacity: 0.6;
+}
+
+/* ---------- The side menu ---------- */
+
+[data-slot="side-menu"] {
+  border-inline-end: 1px solid;
+  border-image: linear-gradient(180deg, var(--pink), var(--lilac) 50%, var(--cyan)) 1;
+  background: var(--card);
+}
+
+[data-slot="menu-item"] {
+  position: relative;
+}
+[data-slot="menu-item"][aria-current="page"] {
+  background: var(--wash);
+  color: var(--foreground);
+}
+/* A bar of light at the start of the current line. */
+[data-slot="menu-item"][aria-current="page"]::before {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--neon-a), var(--neon-b));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--neon-a) 70%, transparent);
+  content: "";
+}
+
+/* A small sunset below everything, where there is room for it. It gives way when there isn't. */
+[data-slot="side-menu"] nav::after {
+  flex: 0 1 150px;
+  min-height: 0;
+  margin: 12px -12px -12px;
+  background: var(--scene) center 72% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+  content: "";
+  pointer-events: none;
+}
+
+[data-slot="top-bar"] {
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, var(--pink), var(--lilac) 50%, var(--cyan)) 1;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Lists ---------- */
+
+[data-slot="line"]:is(:hover, :focus-within) {
+  background: var(--wash);
+}
+[data-slot="table"] thead {
+  color: var(--muted-foreground);
+}
+
+[data-slot="chip"] {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lilac) 55%, transparent);
+}
+
+/* Types glow softly in their own colour. */
+.dark [data-slot="type-icon"] {
+  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+
+[data-button] {
+  font-weight: 400;
+}
+
+/* The main one is a little sunset of its own. */
+[data-button="default"] {
+  border: 0;
+  background: var(--button);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 10px -3px color-mix(in srgb, var(--pink) 60%, transparent);
+  color: var(--primary-foreground);
+}
+[data-button="default"]:hover {
+  background: var(--button);
+  filter: brightness(1.08) saturate(1.1);
+}
+
+/* The others look raised, like the buttons of an old computer, and pressed while pressed. */
+[data-button="outline"],
+[data-button="secondary"] {
+  border-color: var(--input);
+  box-shadow: var(--raised);
+}
+[data-button="outline"] {
+  background: var(--card);
+}
+[data-button]:is([data-button="outline"], [data-button="secondary"]):active {
+  box-shadow: var(--sunken);
+}
+[data-button]:is([data-button="outline"], [data-button="secondary"]):hover {
+  border-color: var(--primary);
+}
+
+[data-button="destructive"] {
+  border-color: color-mix(in srgb, var(--destructive) 50%, transparent);
+}
+
+/* ---------- Focus ---------- */
+
+/* One way to show the focus, everywhere: a clear line in a colour nothing else has. */
+:is(a, button, summary, input, select, textarea, [tabindex], [data-slot="switch"], [data-slot="radio-group-item"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+/* Fields stand close together, so theirs lies on their own edge. */
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select"]):focus-visible,
+[data-slot="tags"]:has(input:focus-visible),
+[data-slot="editor"]:has([contenteditable="true"]:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -1px;
+}
+[data-slot="tags"] input:focus-visible,
+[data-slot="editor"] [contenteditable="true"]:focus-visible {
+  outline: none;
+}
+/* Menus show it with the colour of the whole line instead, which is stronger. */
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="option"]):focus-visible {
+  outline: none;
+}
+
+/* ---------- Fields ---------- */
+
+/* Their edges and colours come from the app, which knows which fields only look like text until
+   they are pointed at. Here they only get a little depth. */
+[data-slot="tags"],
+[data-slot="editor"] {
+  box-shadow: var(--sunken);
+}
+[data-slot="toolbar"] {
+  border-color: var(--border);
+}
+[data-slot="drop-area"] {
+  border-color: var(--input);
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select"])[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* ---------- Switches ---------- */
+
+[data-slot="switch"] {
+  border-color: var(--input);
+  background: var(--well);
+}
+[data-slot="switch"][data-checked] {
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--neon-a), var(--neon-b));
+}
+[data-slot="switch-thumb"] {
+  background: var(--input);
+}
+[data-slot="switch-thumb"][data-checked] {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.9);
+}
+[data-slot="radio-group-item"][data-checked] {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--neon-a), var(--neon-b));
+}
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+/* ---------- The screens outside ---------- */
+
+/* Signing in happens in front of the whole sunset. */
+body:has([data-slot="entrance"]) {
+  background: var(--scene) center bottom / cover no-repeat fixed;
+  background-color: var(--background);
+}
+[data-slot="entrance"] {
+  flex: 0 0 auto;
+  margin-block: auto 18vh;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--card) 94%, transparent), color-mix(in srgb, var(--card) 94%, transparent)) padding-box,
+    var(--edge) border-box;
+  box-shadow: var(--glow), 0 30px 80px -30px rgb(20 0 40 / 0.8);
+  backdrop-filter: blur(14px);
+  padding: 28px;
+}
+@media (width < 40rem) {
+  [data-slot="entrance"] {
+    width: calc(100% - 24px);
+    margin-block-end: 8vh;
+    padding: 22px;
+  }
+}
+
+/* ---------- Movement ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-button],
+  [data-slot="line"],
+  [data-slot="menu-item"] {
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s,
+      filter 0.2s;
+  }
+  [data-slot="entrance"] {
+    animation: arrive 0.8s ease-out both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}

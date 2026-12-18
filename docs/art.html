@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The banner of the README, drawn with the theme itself. Open this file in a browser to see it. -->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pictures for the README</title>
+    <link rel="stylesheet" href="../theme.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #000; font-family: var(--body-font); color: var(--foreground); }
+      #banner { position: relative; width: 1280px; height: 560px; overflow: hidden; background: url("../pictures/night.svg") center 78% / cover no-repeat; }
+      .window { position: absolute; border: 1px solid transparent; border-radius: 14px; background: linear-gradient(var(--popover), var(--popover)) padding-box, var(--edge) border-box; box-shadow: var(--glow), 0 30px 80px -20px rgb(10 0 30 / 0.9); overflow: hidden; }
+      .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--title-bar); color: var(--title-bar-foreground); font: 650 15px var(--heading-font); letter-spacing: 0.08em; text-transform: uppercase; }
+      .bar i { display: flex; gap: 6px; }
+      .bar i span { width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 3px; opacity: 0.7; }
+      .main { left: 64px; top: 62px; width: 690px; }
+      .main .inside { padding: 34px 40px 40px; }
+      h1 { margin: 0; font: 700 92px/1 var(--heading-font); letter-spacing: 0.03em; text-transform: uppercase; background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgb(255 113 206 / 0.55)); }
+      p { margin: 18px 0 0; font-size: 30px; color: var(--muted-foreground); }
+      .colours { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
+      .colours span:not(.code) { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 14px currentColor; }
+      .day { right: 64px; top: 150px; width: 380px; }
+      .day .inside { height: 250px; background: url("../pictures/day.svg") center 80% / cover no-repeat; }
+      .code { margin-inline-start: 22px; white-space: nowrap; font: 30px var(--code-font); color: #7ee8ff; text-shadow: 0 0 10px rgb(1 205 254 / 0.7); }
+    </style>
+  </head>
+  <body>
+    <section id="banner">
+      <div class="window main">
+        <div class="bar">Sunset Grid <i><span></span><span></span><span></span></i></div>
+        <div class="inside">
+          <h1>Sunset Grid</h1>
+          <p>A theme for PocketOrganizer</p>
+          <div class="colours">
+            <span style="background: #ff71ce; color: #ff71ce"></span>
+            <span style="background: #b967ff; color: #b967ff"></span>
+            <span style="background: #01cdfe; color: #01cdfe"></span>
+            <span style="background: #05ffa1; color: #05ffa1"></span>
+            <span style="background: #fffb96; color: #fffb96"></span>
+            <span class="code">&gt; keep track_</span>
+          </div>
+        </div>
+      </div>
+      <div class="window day">
+        <div class="bar">By day <i><span></span><span></span><span></span></i></div>
+        <div class="inside"></div>
+      </div>
+    </section>
+  </body>
+</html>
